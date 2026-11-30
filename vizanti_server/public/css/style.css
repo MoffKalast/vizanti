@@ -636,6 +636,7 @@ canvas {
 	width: 25%;
 	height: 25%;
 	box-sizing: border-box;
+	object-fit: fill;
 
 	position: absolute;
 	top: 0;

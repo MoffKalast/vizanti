@@ -206,7 +206,6 @@ if(settings.hasOwnProperty("{uniqueID}")){
 
 	opacitySlider.value = loaded_data.opacity;
 	opacityValue.innerText = loaded_data.opacity;
-	canvas.style.opacity = loaded_data.opacity;
 
 	widthSlider.value = loaded_data.width;
 	widthValue.innerText = loaded_data.width;
@@ -224,7 +223,11 @@ if(settings.hasOwnProperty("{uniqueID}")){
 		img_pos_y = toFraction(parseFloat(loaded_data.img_offset_y), size.visual_height, window.innerHeight);
 	}
 
-	canvas.style.transform = `translate(-50%, -50%) rotate(${loaded_data.rotation}deg)`;
+	[canvas, video].forEach(element => {
+		element.style.opacity = loaded_data.opacity;
+		element.style.transform = `translate(-50%, -50%) rotate(${loaded_data.rotation}deg)`;
+	});
+
 	displayImage();
 }else{
 	saveSettings();
