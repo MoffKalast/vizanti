@@ -67,6 +67,7 @@ icons["raw"] = await imageToDataURL("assets/rawmap.svg");
 icons["raw_transparent"] = await imageToDataURL("assets/rawmap_transparent_white.svg");
 icons["raw_transparent_black"] = await imageToDataURL("assets/rawmap_transparent_black.svg");
 icons["sonar"] = await imageToDataURL("assets/sonar.svg");
+icons["rgb332"] = await imageToDataURL("assets/colormap.svg");
 
 let listener = undefined;
 let map_topic = undefined;
