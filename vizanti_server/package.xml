@@ -29,6 +29,8 @@
     <buildtool_depend>ament_cmake_python</buildtool_depend>
 
     <exec_depend>ros2launch</exec_depend>
+    <exec_depend>lifecycle_msgs</exec_depend>
+    <exec_depend>ros2lifecycle</exec_depend>
 
     <export>
     <build_type>ament_cmake</build_type>
