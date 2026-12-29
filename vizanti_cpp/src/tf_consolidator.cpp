@@ -30,9 +30,15 @@ class TfConsolidator:public rclcpp::Node{
 
 		//subscribes to all /tf frames published separately by different nodes and consolidates them into one throttled message
 		TfConsolidator():Node("vizanti_tf_consolidator"),  updated(false){
+			//a slow reliable subscriber makes every /tf publisher resend, which can overload the robot over a weak link
+			auto tf_qos = rclcpp::QoS(20);
+			if (declare_parameter<bool>("tf_best_effort", false)){
+				tf_qos.best_effort();
+			}
+
 			tf_sub = create_subscription<tf2_msgs::msg::TFMessage>(
 				"/tf", 
-				rclcpp::QoS(20), 
+				tf_qos,
 				std::bind(&TfConsolidator::tf_callback, this, std::placeholders::_1)
 			);
 			tf_pub = create_publisher<tf2_msgs::msg::TFMessage>(
