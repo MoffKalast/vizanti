@@ -32,7 +32,8 @@ class TfConsolidator:public rclcpp::Node{
 		TfConsolidator():Node("vizanti_tf_consolidator"),  updated(false){
 			tf_sub = create_subscription<tf2_msgs::msg::TFMessage>(
 				"/tf", 
-				rclcpp::QoS(20), 
+				rclcpp::QoS(20)
+					.best_effort(), 
 				std::bind(&TfConsolidator::tf_callback, this, std::placeholders::_1)
 			);
 			tf_pub = create_publisher<tf2_msgs::msg::TFMessage>(
