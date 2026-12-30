@@ -61,12 +61,6 @@ The web app can be accessed at `http://<host_ip>:5000`. Client settings are auto
 
 If you're using a mobile device connected to a robot's hotspot that doesn't have internet access and can't load the page, turn off mobile data. This will prevent the browser from sending packets to the wrong gateway.
 
-If Vizanti runs on a different machine than the robot, a slow link can make the robot resend `/tf` messages and overload its CPU. Subscribing to `/tf` as best effort avoids that:
-
-```bash
-ros2 launch vizanti_server vizanti_server.launch.py tf_best_effort:=true
-```
-
 ####  Check [the wiki](https://moffkalast.github.io/vizanti_docs) for usage and configuration instructions, as well as feature and compatibility info.
 
 ## Recommended - RWS Backend

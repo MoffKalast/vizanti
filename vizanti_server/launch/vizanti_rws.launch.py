@@ -8,8 +8,6 @@ def generate_launch_description():
     flask_debug = launch.substitutions.LaunchConfiguration('flask_debug', default=False)
     default_widget_config = launch.substitutions.LaunchConfiguration('default_widget_config', default='') #e.g. ~/your_custom_config.json
 
-    tf_best_effort = launch.substitutions.LaunchConfiguration('tf_best_effort', default='false')
-
     stream_jpeg_quality = launch.substitutions.LaunchConfiguration('stream_jpeg_quality', default='80')
     stream_webrtc_crf = launch.substitutions.LaunchConfiguration('stream_webrtc_crf', default='26')
     stream_debug = launch.substitutions.LaunchConfiguration('stream_debug', default='false')
@@ -47,10 +45,7 @@ def generate_launch_description():
         name='vizanti_tf_handler_node',
         package='vizanti_cpp',
         executable='tf_consolidator',
-        output='screen',
-        parameters=[
-            {'tf_best_effort': tf_best_effort}
-        ]
+        output='screen'
     )
 
     service_handler_node = launch_ros.actions.Node(
