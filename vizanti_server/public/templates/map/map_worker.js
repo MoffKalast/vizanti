@@ -18,6 +18,11 @@ const FALSECOLOR_G = new Uint8Array(256);
 const FALSECOLOR_B = new Uint8Array(256);
 const FALSECOLOR_A = new Uint8Array(256);
 
+const RGB332_R = new Uint8Array(256);
+const RGB332_G = new Uint8Array(256);
+const RGB332_B = new Uint8Array(256);
+const RGB332_A = new Uint8Array(256);
+
 function stretch(x, lo, hi) { const y = (x - lo) * (255 / (hi - lo)); return Math.min(255, Math.max(0, y)); }
 
 for (let i = 0; i < 256; i++) {
@@ -71,6 +76,13 @@ for (let i = 0; i < 256; i++) {
 	FALSECOLOR_G[i] = stretch(i, 64, 192);
 	FALSECOLOR_B[i] = stretch(i, 128, 255);
 	FALSECOLOR_A[i] = i >= 10 ? 255 : Math.round(i * 255 / 10);
+}
+
+for (let i = 0; i < 256; i++) {
+	RGB332_R[i] = Math.round((i >> 5) * 255 / 7);
+	RGB332_G[i] = Math.round(((i >> 2) & 7) * 255 / 7);
+	RGB332_B[i] = Math.round((i & 3) * 255 / 3);
+	RGB332_A[i] = i === 255 ? 0 : 255;
 }
 
 self.addEventListener('message', function(event) {
@@ -127,6 +139,17 @@ self.addEventListener('message', function(event) {
 			map_img.data[i * 4 + 1] = FALSECOLOR_G[val];
 			map_img.data[i * 4 + 2] = FALSECOLOR_B[val];
 			map_img.data[i * 4 + 3] = FALSECOLOR_A[val];
+		}
+	}
+	else if(colour_scheme == "rgb332")
+	{
+		for (let i = 0; i < data.length; i++) {
+			let val = data[i];
+			if(val < 0) val += 256;
+			map_img.data[i * 4] = RGB332_R[val];
+			map_img.data[i * 4 + 1] = RGB332_G[val];
+			map_img.data[i * 4 + 2] = RGB332_B[val];
+			map_img.data[i * 4 + 3] = RGB332_A[val];
 		}
 	}
 	else if(colour_scheme == "raw_transparent")
